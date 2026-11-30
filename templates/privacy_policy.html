@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy and cookie information for Valerian Barreau's portfolio.">
+  <title>Privacy Policy — Valerian Barreau</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{{ url_for('home') }}" aria-label="Valerian home">V<span>.</span></a><nav><a href="{{ url_for('home') }}">Portfolio</a><a href="{{ url_for('ai_news') }}">AI News</a></nav></header>
+  <main class="section privacy-page">
+    <p class="eyebrow">PRIVACY</p>
+    <h1>Privacy policy</h1>
+    <p class="privacy-updated">Last updated: 2026-11-30</p>
+    <h2>Who is responsible</h2>
+    <p>This portfolio is operated by Valerian Barreau. For privacy questions, contact me through <a href="https://www.linkedin.com/in/val%C3%A9rian-barreau-abb9a4250" rel="noopener noreferrer">LinkedIn</a>.</p>
+    <h2>Information and purposes</h2>
+    <p>This site does not provide account registration or contact forms. If you choose to allow analytics, Google Analytics may process usage and device information (such as pages viewed, approximate location derived from IP, and browser/device details) to help understand site traffic. Analytics is optional and is not enabled unless you accept.</p>
+    <h2>Cookies and consent choices</h2>
+    <p>Strictly necessary local browser storage remembers your cookie choice. No analytics or Google Tag Manager script is loaded before you accept. Selecting “Accept all” enables the Google Tag Manager container configured for Google Analytics; Google may then set or read cookies and process data under its own terms. Selecting “Reject all” keeps analytics disabled. You can withdraw or change your choice at any time using “Cookie settings” in the footer; withdrawal stops analytics from loading on subsequent pages and visits. It cannot undo data already collected.</p>
+    <p>Your choice is stored in this browser using local storage until you change or clear it. Clearing browser storage may cause the banner to appear again. This site does not use advertising or personalization cookies by design.</p>
+    <h2>Third parties and transfers</h2>
+    <p>If enabled, Google services are provided by Google. Google may process information in countries outside your own. See <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’s Privacy Policy</a> and <a href="https://policies.google.com/technologies/cookies" rel="noopener noreferrer">information about Google cookies</a>. The site also loads fonts from Google Fonts, which may receive your IP address and technical request data when a font is requested.</p>
+    <h2>Your rights and contact</h2>
+    <p>Depending on where you live, you may have rights to access, correct, erase, restrict or object to certain processing, and to lodge a complaint with a data protection authority. Contact me via the LinkedIn link above to make a request.</p>
+    <h2>Policy changes</h2>
+    <p>This notice may be updated when the site or its services change. The date at the top indicates the latest revision.</p>
+    <p><a class="news-back" href="{{ url_for('home') }}">Back to portfolio</a></p>
+  </main>
+  <footer><span>© 2026 Valerian Barreau</span><span class="footer-links"><a href="{{ url_for('privacy_policy') }}">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="{{ url_for('home') }}">Back to portfolio ↑</a></span></footer>
+  {% include "cookie_consent.html" %}
+</body>
+</html>

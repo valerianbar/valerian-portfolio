@@ -24,6 +24,11 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/privacy-policy")
+def privacy_policy():
+    return render_template("privacy_policy.html")
+
+
 @app.route("/actualites-ia")
 def ai_news():
     articles = []

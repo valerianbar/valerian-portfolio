@@ -26,6 +26,7 @@
       {% endif %}
     </section>
   </main>
-  <footer><span>© 2026 Valerian Barreau</span><a href="{{ url_for('home') }}">Back to portfolio ↑</a></footer>
+  <footer><span>© 2026 Valerian Barreau</span><span class="footer-links"><a href="{{ url_for('privacy_policy') }}">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="{{ url_for('home') }}">Back to portfolio ↑</a></span></footer>
+  {% include "cookie_consent.html" %}
 </body>
 </html>

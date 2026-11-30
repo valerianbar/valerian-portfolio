@@ -9,12 +9,6 @@
   <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='favicon-48.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGHD9VJW"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
 </head>
 <body>
   <header class="topbar"><a class="brand" href="#home" aria-label="Valerian home">V<span>.</span></a><nav><a href="#about">About</a><a href="#projects">Projects</a><a href="{{ url_for('ai_news') }}">AI News</a><a href="#contact">Contact</a></nav></header>
@@ -48,6 +42,7 @@
     </div></section>
     <section class="section contact" id="contact"><p class="eyebrow">03 — CONTACT</p><h2>Let’s connect.</h2><p>For questions, collaboration or opportunities, connect with me on LinkedIn or GitHub.</p><a class="email" href="https://www.linkedin.com/in/valérian-barreau-abb9a4250" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a><br><a class="email" href="https://github.com/valerianbar" target="_blank" rel="noopener noreferrer">github.com/valerianbar ↗︎</a></section>
   </main>
-  <footer><span>© 2026 Valerian Barreau</span><a href="#home">Back to top ↑</a></footer>
+  <footer><span>© 2026 Valerian Barreau</span><span class="footer-links"><a href="{{ url_for('privacy_policy') }}">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="#home">Back to top ↑</a></span></footer>
+  {% include "cookie_consent.html" %}
 </body>
 </html>

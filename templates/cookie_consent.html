@@ -1,0 +1,43 @@
+<aside class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+  <div class="cookie-copy">
+    <h2 id="cookie-title">Your privacy matters</h2>
+    <p>We use necessary storage to remember your choice. With your permission, Google Analytics (through Google Tag Manager) may use cookies to measure site traffic. You can change your choice at any time. <a href="{{ url_for('privacy_policy') }}">Read our privacy policy</a>.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-button cookie-accept" type="button" data-cookie-choice="accepted">Accept all</button>
+    <button class="cookie-button cookie-reject" type="button" data-cookie-choice="rejected">Reject all</button>
+  </div>
+</aside>
+<script>
+(() => {
+  const key = 'portfolio-cookie-consent-v1';
+  const banner = document.getElementById('cookie-banner');
+  const savedChoice = () => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const setChoice = value => { try { localStorage.setItem(key, value); } catch (_) {} };
+  const showBanner = () => { banner.hidden = false; };
+  const loadAnalytics = () => {
+    if (document.getElementById('portfolio-gtm')) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    const script = document.createElement('script');
+    script.id = 'portfolio-gtm';
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TGHD9VJW';
+    document.head.appendChild(script);
+  };
+  if (savedChoice() === 'accepted') loadAnalytics();
+  if (savedChoice() !== 'accepted' && savedChoice() !== 'rejected') showBanner();
+  document.querySelectorAll('[data-cookie-choice]').forEach(button => button.addEventListener('click', () => {
+    const choice = button.dataset.cookieChoice;
+    setChoice(choice);
+    banner.hidden = true;
+    if (choice === 'accepted') loadAnalytics();
+  }));
+  document.querySelectorAll('[data-cookie-settings]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    setChoice('');
+    showBanner();
+    banner.querySelector('[data-cookie-choice="rejected"]').focus();
+  }));
+})();
+</script>
